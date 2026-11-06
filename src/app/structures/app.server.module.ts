@@ -1,9 +1,9 @@
-import {NgModule} from '@angular/core';
-import {ServerModule, ServerTransferStateModule} from '@angular/platform-server';
-import {ModuleMapLoaderModule} from '@nguniversal/module-map-ngfactory-loader';
+import { NgModule } from '@angular/core';
+import { ServerModule, ServerTransferStateModule } from '@angular/platform-server';
+import { ModuleMapLoaderModule } from '@nguniversal/module-map-ngfactory-loader';
 
-import {AppModule} from './app.module';
-import {AppComponent} from './base/app.component';
+import { AppModule } from './app.module';
+import { AppComponent } from '../base/app.component';
 
 @NgModule({
   imports: [
@@ -18,4 +18,4 @@ import {AppComponent} from './base/app.component';
   // imported AppModule, it needs to be repeated here.
   bootstrap: [AppComponent],
 })
-export class AppServerModule {}
+export class AppServerModule { }

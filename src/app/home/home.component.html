@@ -1,0 +1,12 @@
+<div class="large-padding">
+    <a [routerLink]="['/lists', list.id]" *ngFor="let list of lists.lists | async">
+        <article class="card block large-padding top-space with-badge">
+
+            <h4>{{list.title}}</h4>
+            <div class="badge">
+                <span>0</span>
+
+            </div>
+        </article>
+    </a>
+</div>

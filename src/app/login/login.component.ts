@@ -1,20 +1,27 @@
 import { Component, OnInit } from '@angular/core';
-import { authServices } from '../service/auth.services';
+import { Router } from '@angular/router';
+import { AuthService } from '../services/auth.services';
 
-
-// Permite a la clase ejecutarse como componente
 @Component({
-    selector:'login',
+    selector: 'login',
     templateUrl: 'login.component.html', 
 })
+export class LoginComponent implements OnInit {
+    constructor(private auth: AuthService, private router: Router) {}
 
-// Declaracion
-export class LoginComponent implements OnInit{
-    constructor(private auth: authServices){}
     ngOnInit(): void {
-        this.auth.getUser().subscribe(console.log);
+        this.auth.getUser().subscribe(user => {
+            if (user) {
+                this.router.navigate(['/']);
+            }
+        });
     }
-    login(){
-        this.auth.login().then(console.log);
+
+    login() {
+        this.auth.login().then(() => {
+            this.router.navigate(['/']);
+        }).catch(err => {
+            console.error('Error en el inicio de sesión:', err);
+        });
     }
 }

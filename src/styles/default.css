@@ -1,16 +1,12 @@
-body{
-    margin:0;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+body {
+    margin: 0;
+    font-family: 'open Sans', Roboto, Arial, Helvetica, sans-serif;
 }
 
-.float.right{
-    float :right;
+a {
+    color: indianred;
 }
 
-.small-font{
-    font-size: 12px;
-}
-
-.nav-title{
-    font-size:18px;
+a:visited {
+    color: indianred;
 }
