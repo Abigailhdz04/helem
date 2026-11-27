@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { ILista } from '../structures/lista';
+import { ILista } from '../structures/lista'
 import { ListService } from '../services/lists.services';
 
 @Component({

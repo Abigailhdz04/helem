@@ -3,7 +3,7 @@ import { AngularFireAuth } from "@angular/fire/auth";
 import { auth } from "firebase/app";
 import { from, Observable } from "rxjs";
 import { map, take, filter } from 'rxjs/operators';
-import { IUser } from '../structures/users';
+import { IUser } from '../structures/users'
 import 'firebase/auth';
 import { UserService } from './user.service';
 
@@ -19,11 +19,12 @@ export class AuthService {
             map((user => user as IUser)))
     }
 
-    login(): Promise<any> {
+    login(): Promise<void> {
         return this.afAuth.auth.signInWithPopup(new auth.GoogleAuthProvider())
             .then(result => {
                 return this.userService.add({ uid: result.user!.uid, email: result.user!.email! });
-            });
+
+            }).catch(console.log);
     }
 }
 

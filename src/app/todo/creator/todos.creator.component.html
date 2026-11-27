@@ -1,14 +1,21 @@
 <div class="text-right">
-    <button type="button" class="large-padding pointer no-background light-text">
-        Agregar pendiente
-        <i class="fa fa-plus"></i>
+    <button type="button" class="large-padding pointer no-background light-text" (click)="toggleForm()">
+        {{label()}}
+        <i class="fa {{icon()}}"></i>
     </button>
 </div>
 
-<div class="lateral-padding">
+<div class="lateral-padding overflow-hidden" [@openClose]="formState">
     <input type="text" placeholder="Que vas hacer?" [(ngModel)]="todo.content" class="form-control" required min="3">
     <textarea placeholder="Informacion adicional (opcional)" [(ngModel)]="todo.description"
         class="form-control"></textarea>
+
+    <div class="date-time-picker">
+        <input type="text" placeholder="Fecha limite(opcional)" [owlDateTime]="dt" [owlDateTimeTrigger]="dt"
+            class="form-control" [(ngModel)]="todo.deadline">
+
+        <owl-date-time #dt></owl-date-time>
+    </div>
 
     <div class="top-space">
         <button type="button" class="btn blue light-text full-width" (click)="save()">

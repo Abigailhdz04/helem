@@ -1,4 +1,8 @@
-<p>listas de un pendiente </p>
+<todo-creator [id]="listId"></todo-creator>
 
-<todo-creator>[id]=listId</todo-creator>
-<todo-card *ngFor="let todo of todos | async" [todo]="todo"> </todo-card>
+<div [@enteState]="(todos | async)?.length">
+    <todo-card *ngFor="let todo of todos | async; 
+trackBy: trackTodoObjects" [todo]="todo" [todo]="todo" [listId]="listId">
+    </todo-card>
+
+</div>

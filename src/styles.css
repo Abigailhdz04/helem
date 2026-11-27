@@ -1,13 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
 @import '~font-awesome/css/font-awesome.min.css';
-@import './styles/default.css';
+@import './styles/defaults.css';
 @import './styles/colors.css';
+@import 'ng-pick-datetime/assets/style/picker.min.css';
 
 
 
 .lage-padding {
     padding: 10px 15px;
-
 }
 
 .float-right {
@@ -16,22 +16,14 @@
 
 .small-font {
     font-size: 0.8rem;
-    color: aliceblue;
 }
 
-.main-nav a {
+.main-nav .float-right a {
     margin-left: 1em;
-    color: aliceblue;
-}
-
-.float-right a {
-    margin-left: 1em;
-    color: aliceblue;
 }
 
 .main-nav a {
     text-decoration: none;
-    color: aliceblue
 }
 
 .form-control {
@@ -104,6 +96,21 @@
     padding: 0 8px;
 }
 
-.nav-title {
-    color: aliceblue;
+.no-background {
+    background-color: transparent;
+}
+
+button.no-background {
+    font-size: 1 em;
+    outline: 0;
+    border: 0;
+
+}
+
+.text-right {
+    text-align: right;
+}
+
+.overflow-hidden {
+    overflow: hidden;
 }

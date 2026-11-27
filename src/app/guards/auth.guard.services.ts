@@ -9,14 +9,14 @@ export class AuthGuard implements CanActivate {
 
     constructor(private afAuth: AngularFireAuth, private router: Router) { }
 
-    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> {
+    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
         return this.afAuth.authState.pipe(
             take(1),
-            map(user => {
-                if (user) {
-                    return true;
+            map(user => !!user),
+            tap((authenticated: boolean) => {
+                if (!authenticated) {
+                    this.router.navigate(['/login']);
                 }
-                return this.router.parseUrl('/login');
             })
         );
     }

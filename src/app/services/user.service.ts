@@ -4,9 +4,9 @@ import { AngularFirestore, AngularFirestoreCollection } from "@angular/fire/fire
 
 @Injectable()
 export class UserService {
-
+    
     private userCollection: AngularFirestoreCollection<IUser>;
-
+    
     constructor(private afs: AngularFirestore) {
         this.userCollection = afs.collection<IUser>('users');
     }

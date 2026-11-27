@@ -12,12 +12,12 @@ body {
     color: #f0f0f1;
 }
 
-.card {
+.card{
     background-color: #f0f0f1;
     color: #302033;
 }
 
-.card.with-badge .badge span {
+.card.with-badge .badge span{
     background-color: #ff5349;
     color: #f0f0f1;
 }
